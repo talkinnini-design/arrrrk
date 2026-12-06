@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ark Media</title>
+  <meta name="description" content="Website for distributing music worldwide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="owner">Website owner: Nulteex, Dj Talking</span>
+  <span class="notice"><i class="dot"></i>We are developing the website and will be back soon.</span>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="logo reveal" src="logo/ark-media-logo.png" width="260" height="218" alt="Ark Media">
+    <h1 class="reveal d1">Website for distributing <em>music</em> worldwide.</h1>
+    <p class="metric reveal d2">Over 50,000+ artists collaborating globally.</p>
+
+    <form id="searchForm" class="search reveal d3" role="search">
+      <input id="q" type="search" placeholder="Search an artist or song, or paste a YouTube / Spotify link" autocomplete="off" aria-label="Search">
+      <button type="submit" class="btn primary">Search</button>
+    </form>
+    <p class="hint mono">Paste a YouTube or Spotify link to add a song. To add artists, use Upload New Song Post.</p>
+    <p id="searchStatus" class="mono status"></p>
+  </section>
+
+  <section id="searchBlock" class="block" hidden>
+    <div class="block-head"><h2>Link result</h2></div>
+    <div id="songResults" class="song-list"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>Latest releases</h2>
+      <span id="count" class="mono muted">—</span>
+    </div>
+    <div id="feed" class="feed"></div>
+    <p id="feedStatus" class="mono status"></p>
+  </section>
+</main>
+
+<nav class="side-buttons" aria-label="Actions">
+  <button id="btnInfo" class="side-btn" aria-controls="infoDrawer">Info / About Ark</button>
+  <button id="btnUpload" class="side-btn primary" aria-controls="uploadDrawer">Upload New Song Post</button>
+</nav>
+
+<aside id="infoDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="infoTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="infoTitle">About Ark</h2>
+    <button class="close" data-close aria-label="Close">×</button>
+  </div>
+  <div class="drawer-body prose">
+    <p>Ark Media is an independent platform for distributing music worldwide. It is built for artists and small labels who want to reach listeners in many countries without giving up control of their catalogue.</p>
+    <p>We connect releases directly with the places where people listen, so an artist can share one page that points to the right platforms without managing a dozen separate uploads.</p>
+    <p>Ark also runs time-limited exclusive drops. A release goes live on a date you choose, stays visible for the period you define, and is removed automatically when that period ends, including the audio and the cover.</p>
+  </div>
+</aside>
+
+<aside id="uploadDrawer" class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="uploadTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="uploadTitle">Upload New Song Post</h2>
+    <button class="close" data-close aria-label="Close">×</button>
+  </div>
+
+  <form id="uploadForm" class="drawer-body" novalidate>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-mode="file" role="tab">A · Direct upload</button>
+      <button type="button" class="tab" data-mode="link" role="tab">B · Quick search</button>
+    </div>
+
+    <div id="modeFile" class="mode">
+      <label>Audio file (.mp3 / .wav, max 24 MB)
+        <input type="file" id="audioInput" accept=".mp3,.wav,audio/mpeg,audio/wav">
+      </label>
+      <label>Cover image (.jpg / .png / .webp)
+        <input type="file" id="coverInput" accept="image/*">
+      </label>
+      <img id="coverPreview" class="cover-preview hidden" alt="Cover preview">
+    </div>
+
+    <div id="modeLink" class="mode hidden">
+      <div class="row">
+        <input id="linkInput" placeholder="Song name, or YouTube / Spotify link" autocomplete="off">
+        <button type="button" id="linkBtn" class="btn">Search</button>
+      </div>
+      <ul id="results" class="results"></ul>
+    </div>
+
+    <fieldset>
+      <legend>Artist(s)</legend>
+      <div class="row">
+        <input id="artistName" placeholder="Artist name" autocomplete="off">
+        <select id="artistRole" aria-label="Role">
+          <option value="Main">Main</option>
+          <option value="Feat.">Feat.</option>
+        </select>
+        <button type="button" id="addArtistBtn" class="btn">+ Add Artist</button>
+      </div>
+      <div id="artistChips" class="chips"></div>
+    </fieldset>
+
+    <label>Song Name
+      <input id="title" maxlength="120" autocomplete="off">
+    </label>
+
+    <div class="row">
+      <label>Start time
+        <input id="start" placeholder="00:30" value="00:00">
+      </label>
+      <label>End time
+        <input id="end" placeholder="01:15" value="00:30">
+      </label>
+    </div>
+
+    <label>Release Date
+      <input type="date" id="releaseDate">
+    </label>
+
+    <label>Track Info
+      <textarea id="info" rows="4" maxlength="1000"></textarea>
+    </label>
+
+    <div class="row">
+      <label>Publish Date
+        <input type="date" id="publishDate">
+      </label>
+      <label>Expiration / Delete Date
+        <input type="date" id="deleteDate">
+      </label>
+    </div>
+
+    <p id="formMsg" class="mono msg" role="status"></p>
+    <button type="submit" id="submitBtn" class="btn primary block">Upload to Website</button>
+  </form>
+</aside>
+
+<div id="overlay" class="overlay" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

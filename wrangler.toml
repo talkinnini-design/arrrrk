@@ -1,0 +1,9 @@
+name = "ark-media"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "."
+
+# Pega aquí el ID del namespace KV.
+# Lo muestra el comando: wrangler kv namespace create ARK_KV
+[[kv_namespaces]]
+binding = "ARK_KV"
+id = "2383f0501aa74800a61168848150796f"
